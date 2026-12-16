@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Original internal-test icon: a civilian rescue helicopter in profile. -->
+  <rect width="1024" height="1024" fill="#102a39"/>
+  <circle cx="723" cy="292" r="152" fill="#f3c375"/>
+  <path d="M0 620 224 365 389 563 558 428 827 634 1024 446V1024H0Z" fill="#255665"/>
+  <path d="M0 714 272 594 432 740 662 586 1024 721V1024H0Z" fill="#183f4e"/>
+  <path d="M0 823 224 748 404 864 671 731 1024 876V1024H0Z" fill="#102f40"/>
+  <path d="M90 508h122l174 56c14-54 66-101 131-101h160c54 0 97 24 126 67l56 79c15 22 17 51 3 73-16 25-42 38-79 38H537c-67 0-127-25-176-69l-41-36-175-70H90Z" fill="#0c2532" stroke="#0c2532" stroke-width="54" stroke-linejoin="round"/>
+  <path d="M202 540v-68h-36l-37 52h-32v34h58l188 75 37-57Z" fill="#ca7846"/>
+  <path d="M375 586c18-65 62-104 132-104h173c52 0 92 25 119 64l50 71c28 40-3 85-65 85H543c-71 0-127-21-170-76Z" fill="#f1ad61"/>
+  <path d="M382 629l444 25c15 0 22-4 28-8-3 29-28 56-70 56H543c-71 0-127-21-170-76Z" fill="#df8449"/>
+  <path d="M656 501h25c38 0 68 18 90 49l53 73-168-7Z" fill="#193946"/>
+  <path d="M514 503h111v111l-128-7c-29-2-45-21-34-49 10-28 27-48 51-55Z" fill="#244e5a"/>
+  <path d="M662 507h18c24 1 43 7 62 22l56 73-136-16Z" fill="#579494"/>
+  <path d="M512 510h23l-36 81-18-1c-12-19 6-58 31-80Z" fill="#579494"/>
+  <path d="M560 481v-82m-219 0h430m-247 304-25 46m212-46 26 46m-273 10h300q39 0 51-22" fill="none" stroke="#0c2532" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 469v-70m-219 0h430m-247 304-25 46m212-46 26 46m-273 10h300q39 0 51-22" fill="none" stroke="#ead6ad" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
