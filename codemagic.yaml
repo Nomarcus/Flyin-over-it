@@ -6,15 +6,16 @@ workflows:
     integrations:
       app_store_connect: Codemagic
     environment:
-      groups:
-        - flyin_ios_release
       ios_signing:
         provisioning_profiles:
           - flyin_app_store
         certificates:
-          - flyin_distribution
+          - foraldrahjalpen_distribution_p12
       vars:
         APP_VERSION: '1.0'
+        FLYIN_BUNDLE_ID: se.mpai.flyinoverit
+        FLYIN_APPLE_ID: '6848298606'
+        FLYIN_IOS_ICON_PATH: assets/ios/test-app-icon.png
         XCODE_WORKSPACE: ios/App/App.xcworkspace
         XCODE_SCHEME: App
       node: 20.19.0
