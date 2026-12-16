@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../..');
+const dir = path.join(root, 'ios/App/App/Assets.xcassets/AppIcon.appiconset');
+const contents = path.join(dir,'Contents.json');
+if (!fs.existsSync(contents)) throw new Error('Expected generated iOS AppIcon asset catalog');
+const input = process.env.FLYIN_IOS_ICON_PATH;
+if (!input) throw new Error('Provide FLYIN_IOS_ICON_PATH for a release build (approved opaque RGB 1024 px PNG).');
+const source = path.resolve(root, input);
+const png = fs.readFileSync(source);
+if (png.subarray(0,8).toString('hex') !== '89504e470d0a1a0a' || png.readUInt32BE(16) !== 1024 || png.readUInt32BE(20) !== 1024 || png[24] !== 8 || png[25] !== 2) throw new Error('App icon must be a 1024 x 1024 opaque RGB PNG');
+fs.copyFileSync(source, path.join(dir, 'AppIcon.png'));
+fs.writeFileSync(contents, JSON.stringify({images:[{filename:'AppIcon.png', idiom:'universal', platform:'ios', size:'1024x1024'}], info:{author:'xcode',version:1}}, null, 2) + '\n');
+console.log('Installed Flyin Over It iOS icon');

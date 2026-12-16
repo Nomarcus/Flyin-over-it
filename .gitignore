@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+
+# Generated native project and packaged web view
+/ios/
+/www/

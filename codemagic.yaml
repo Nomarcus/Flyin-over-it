@@ -1,0 +1,62 @@
+workflows:
+  flyin-ios-testflight:
+    name: Flyin Over It — iPhone TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      groups:
+        - flyin_ios_release
+      ios_signing:
+        provisioning_profiles:
+          - flyin_app_store
+        certificates:
+          - flyin_distribution
+      vars:
+        APP_VERSION: '1.0'
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+      node: 20.19.0
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Verify release configuration
+        script: |
+          : "${FLYIN_BUNDLE_ID:?Set the registered bundle identifier}"
+          : "${FLYIN_APPLE_ID:?Set the numeric App Store Connect Apple ID}"
+          : "${FLYIN_IOS_ICON_PATH:?Set the path to the approved iOS icon}"
+          case "$FLYIN_APPLE_ID" in *[!0-9]*) echo "FLYIN_APPLE_ID must be numeric"; exit 1 ;; esac
+          test -s "$FLYIN_IOS_ICON_PATH"
+      - name: Install dependencies and run regression tests
+        script: |
+          npm ci
+          npm test
+      - name: Package the game and configure the generated iOS project
+        script: |
+          npm run build:ios
+          npx cap add ios
+          python3 tools/ios/install-scene.py
+          node tools/ios/install-icon.cjs
+          python3 tools/ios/configure-targets.py
+          plutil -lint ios/App/App/Info.plist
+          ruby -c ios/App/Podfile
+      - name: Install CocoaPods
+        script: cd ios/App && pod install
+      - name: Number the build and configure signing
+        script: |
+          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$FLYIN_APPLE_ID")
+          case "$LATEST_BUILD" in ""|*[!0-9]*) echo "Could not verify latest TestFlight build number"; exit 1 ;; esac
+          (cd ios/App && agvtool new-marketing-version "$APP_VERSION" && agvtool new-version -all "$((LATEST_BUILD + 1))")
+          xcode-project use-profiles
+      - name: Build signed archive
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

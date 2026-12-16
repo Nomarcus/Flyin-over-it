@@ -1,0 +1,17 @@
+# Flyin Over It · iPhone TestFlight
+This branch wraps the existing 2.5D web entry point without modifying any gameplay or shipped art. The separate flight3d HTML/CSS/JS experiment is excluded; nothing in the 2.5D entry points to it.
+
+## Before the first signed build
+- Register the intended Apple bundle ID and an App Store Connect app record. No existing ID was found in the repository. Suggested identifier, **not registered**: `se.mpai.flyinoverit`.
+- In Codemagic, configure the `Codemagic` App Store Connect integration and signing identity references `flyin_app_store` (matching App Store profile) and `flyin_distribution` (matching distribution certificate). Reuse an existing appropriate certificate rather than creating or replacing one unnecessarily; adjust the reference if it already has a different name.
+- Configure group `flyin_ios_release` with `FLYIN_BUNDLE_ID`, `FLYIN_APPLE_ID` (numeric Apple ID from the app record), and `FLYIN_IOS_ICON_PATH` (path in the checkout to the approved 1024×1024, opaque RGB PNG). The repo does not supply or approve final icon artwork.
+- Start `flyin-ios-testflight` manually on the intended release commit. The workflow uploads the signed archive to App Store Connect with both submission options disabled. Do not select **TestFlight Internal Only** if this build may later be used for App Review; add to the intended internal TestFlight group manually. If Apple’s latest-build query fails or returns a nonnumber, the workflow stops rather than guessing a number.
+
+## Smoke test on a physical iPhone
+1. Launch from a cold start, switch to another app and return, rotate portrait and both landscape directions. Verify menus and buttons are not clipped by the notch, Dynamic Island or home indicator. The original page uses `viewport-fit=cover`, with CSS safe-area offsets for some flight controls and parts of the HUD (top edges still need device inspection); the native web view does not add its own inset.
+2. Enter Missions, start a rescue, verify two-thumb lift, winch, and one-hand input. Try a firefighting mission, game audio, pause, relaunch and resume/continue.
+3. Enable optional gyro from Settings in landscape; allow motion access and confirm calibration and steering in both landscape directions. Deny motion access on a fresh install and verify touch flight still works. iOS WKWebView sensor delivery/permission and the web code’s existing Safari fallback wording are not verified; do not promise gyro in App Store copy until tested.
+4. Verify offline play and defaults. Missing optional music tracks already fall back locally. No App Review submission until the physical smoke test and required metadata are complete.
+
+## Listing notes
+The actual Missions menu has **17 rescue operations**, plus **one Expedition and one Finale**, with a separate Flight School. Some calls and the Finale feature fictional robot combat; the ‘no active combat’ README description is stale. Older six/seven-mission counts are also stale. Use game capture only, and describe firefighting, hauling cargo and rescues without claiming true stories or actual affiliations. The 2.5D release entry has no identified fixed external resource URLs; saves and preferences use local storage. This is a source review, not an App Privacy declaration. Confirm rights for the packaged title MP3 and all art before publication; art notes explicitly identify some environment imagery as generated and music direction mentions Suno, but do not establish redistribution terms for the actual audio. No privacy policy/support URL verified.
