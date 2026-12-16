@@ -53,9 +53,34 @@ workflows:
         script: cd ios/App && pod install
       - name: Number the build and configure signing
         script: |
-          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$FLYIN_APPLE_ID")
-          case "$LATEST_BUILD" in ""|*[!0-9]*) echo "Could not verify latest TestFlight build number"; exit 1 ;; esac
-          (cd ios/App && agvtool new-marketing-version "$APP_VERSION" && agvtool new-version -all "$((LATEST_BUILD + 1))")
+          NEXT_BUILD=$(python3 <<'PYTHON'
+          import os
+          import re
+          import subprocess
+          import sys
+          app_id = os.environ["FLYIN_APPLE_ID"]
+          result = subprocess.run(
+              ["app-store-connect", "get-latest-testflight-build-number", app_id],
+              capture_output=True, text=True, check=False,
+          )
+          # The Codemagic CLI only prints this diagnostic when its lookup found
+          # no latest build. Reject mixed/unknown output, including service errors.
+          clean = lambda s: re.sub(r"\x1b\[[0-9;]*m", "", s).strip()
+          stdout, stderr = clean(result.stdout), clean(result.stderr)
+          diagnostic = f"Did not find latest build for app {app_id}"
+          if result.returncode == 0 and re.fullmatch(r"[0-9]{1,9}", stdout):
+              latest = int(stdout)
+          elif [s for s in (stdout, stderr) if s] == [diagnostic]:
+              latest = 0
+          else:
+              sys.exit(f"Could not verify latest TestFlight build number (CLI exit {result.returncode})")
+          ci = os.environ.get("BUILD_NUMBER", "")
+          ci_floor = int(ci) if re.fullmatch(r"[0-9]{1,9}", ci) else 0
+          print(max(1, latest + 1, ci_floor))
+          PYTHON
+          ) || exit 1
+          echo "Using iOS build number $NEXT_BUILD"
+          (cd ios/App && agvtool new-marketing-version "$APP_VERSION" && agvtool new-version -all "$NEXT_BUILD") || exit 1
           xcode-project use-profiles
       - name: Build signed archive
         script: |
