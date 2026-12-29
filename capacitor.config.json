@@ -1,0 +1,13 @@
+{
+  "appId": "se.mpai.flyinoverit",
+  "appName": "Flyin Over It",
+  "webDir": "dist",
+  "backgroundColor": "#091b25",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#091b25",
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  }
+}

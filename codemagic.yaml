@@ -1,0 +1,54 @@
+# Release archive for internal TestFlight testing; never auto-submit to App Review.
+workflows:
+  ios-testflight:
+    name: Flyin Over It iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: se.mpai.flyinoverit
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Install, verify and sync the game
+        script: |
+          set -eu
+          npm ci
+          npm test
+          npm run sync
+          test -s ios/App/App/public/index.html
+          test -s ios/App/App/public/game.js
+          test -s ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+          plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
+      - name: Version and sign
+        script: |
+          set -eu
+          : "${PROJECT_BUILD_NUMBER:?Codemagic project build number is missing}"
+          (cd ios/App && agvtool new-version -all "$PROJECT_BUILD_NUMBER")
+          xcode-project use-profiles
+      - name: Archive and validate IPA
+        script: |
+          set -eu
+          xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+          set -- build/ios/ipa/*.ipa
+          test "$#" -eq 1 && test -s "$1" || exit 1
+          unzip -p "$1" 'Payload/*.app/Info.plist' > "$TMPDIR/flyin-export.plist"
+          plist="$TMPDIR/flyin-export.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = se.mpai.flyinoverit
+          test "$(plutil -extract CFBundleVersion raw "$plist")" = "$PROJECT_BUILD_NUMBER"
+          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = 1.0
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
