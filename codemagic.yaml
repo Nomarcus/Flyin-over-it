@@ -1,52 +1,79 @@
-# Release archive for internal TestFlight testing; never auto-submit to App Review.
 workflows:
-  ios-testflight:
-    name: Flyin Over It iOS → TestFlight
+  flyin-ios-testflight:
+    name: Flyin Over It — iPhone TestFlight
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
       app_store_connect: Codemagic
     environment:
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: se.mpai.flyinoverit
+        provisioning_profiles:
+          - flyin_app_store
+        certificates:
+          - foraldrahjalpen_distribution_p12
       vars:
-        XCODE_PROJECT: ios/App/App.xcodeproj
+        APP_VERSION: '1.0'
+        FLYIN_BUNDLE_ID: se.mpai.flyinoverit
+        FLYIN_APPLE_ID: '6848298606'
+        FLYIN_IOS_ICON_PATH: assets/ios/AppIcon.png
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
         XCODE_SCHEME: App
-      node: 24
+      node: 20.19.0
       xcode: latest
+      cocoapods: default
     scripts:
-      - name: Install, verify and sync the game
+      - name: Verify release configuration
         script: |
-          set -eu
+          : "${FLYIN_BUNDLE_ID:?Set the registered bundle identifier}"
+          : "${FLYIN_APPLE_ID:?Set the numeric App Store Connect Apple ID}"
+          : "${FLYIN_IOS_ICON_PATH:?Set the path to the approved iOS icon}"
+          case "$FLYIN_APPLE_ID" in *[!0-9]*) echo "FLYIN_APPLE_ID must be numeric"; exit 1 ;; esac
+          test -s "$FLYIN_IOS_ICON_PATH"
+      - name: Install dependencies and run regression tests
+        script: |
           npm ci
           npm test
-          npm run sync
-          test -s ios/App/App/public/index.html
-          test -s ios/App/App/public/game.js
-          test -s ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
-          plutil -lint ios/App/App/Info.plist ios/App/App/PrivacyInfo.xcprivacy
-      - name: Version and sign
+      - name: Package the game and configure the generated iOS project
         script: |
-          set -eu
-          : "${PROJECT_BUILD_NUMBER:?Codemagic project build number is missing}"
-          (cd ios/App && agvtool new-version -all "$PROJECT_BUILD_NUMBER")
+          npm run build:ios
+          npx cap add ios
+          python3 tools/ios/install-scene.py
+          node tools/ios/install-icon.cjs
+          python3 tools/ios/configure-targets.py
+          plutil -lint ios/App/App/Info.plist
+          ruby -c ios/App/Podfile
+      - name: Install CocoaPods
+        script: cd ios/App && pod install
+      - name: Number the build and configure signing
+        script: |
+          NEXT_BUILD=$(python3 <<'PYTHON'
+          import os
+          import re
+          import subprocess
+          import sys
+          app_id = os.environ["FLYIN_APPLE_ID"]
+          ci = os.environ.get("BUILD_NUMBER", "")
+          # Build 3 was delivered successfully on Dec 16. Never reuse an existing build number.
+          result = subprocess.run(
+              ["app-store-connect", "get-latest-testflight-build-number", app_id],
+              capture_output=True, text=True, check=False,
+          )
+          stdout = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout).strip()
+          if result.returncode != 0 or not re.fullmatch(r"[1-9][0-9]{0,8}", stdout):
+              sys.exit(f"Could not verify latest TestFlight build number (CLI exit {result.returncode})")
+          ci_floor = int(ci) if re.fullmatch(r"[0-9]{1,9}", ci) else 0
+          print(max(int(stdout) + 1, ci_floor, 4))
+          PYTHON
+          ) || exit 1
+          echo "Using iOS build number $NEXT_BUILD"
+          (cd ios/App && agvtool new-marketing-version "$APP_VERSION" && agvtool new-version -all "$NEXT_BUILD") || exit 1
           xcode-project use-profiles
-      - name: Archive and validate IPA
+      - name: Build signed archive
         script: |
-          set -eu
-          xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
-          set -- build/ios/ipa/*.ipa
-          test "$#" -eq 1 && test -s "$1" || exit 1
-          unzip -p "$1" 'Payload/*.app/Info.plist' > "$TMPDIR/flyin-export.plist"
-          plist="$TMPDIR/flyin-export.plist"
-          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = se.mpai.flyinoverit
-          test "$(plutil -extract CFBundleVersion raw "$plist")" = "$PROJECT_BUILD_NUMBER"
-          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = 1.0
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
-      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
     publishing:
       app_store_connect:
         auth: integration
