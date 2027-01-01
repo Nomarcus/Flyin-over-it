@@ -44,24 +44,43 @@ function measure(fire,seconds=1.6){
  const win=Math.round(.012*RATE);
  const crack=(()=>{const k=Math.exp(-2*Math.PI*2000/RATE);let z=0,e=0;
   for(let i=0;i<win;i++){z=mono[i]*(1-k)+z*k;const v=mono[i]-z;e+=v*v;}return Math.sqrt(e/win);})();
+ // Where the weight of the sound sits: the moment half its energy has arrived, as a fraction
+ // of its length. A launch swells and lands late; an impact is all at the front. Unlike
+ // "time to half the peak" this does not jump when a detuned layer becomes the loudest one —
+ // which is what made the rocket measure 2 ms on most runs and 25 ms on others, and let it
+ // collapse onto another sound in the distance test once in a while.
+ let half=0;{let run=0;const want=sum*.5;
+  for(let i=0;i<N;i++){run+=mono[i]*mono[i];if(run>=want){half=i;break;}}}
+ const bulk=clamp01(half/Math.max(1,tail));
  let panL=0,panR=0;for(let i=0;i<N;i++){panL+=L[i]*L[i];panR+=R[i]*R[i];}
- return{peak,rms,attack:attack/RATE,dur:tail/RATE,low,mid,high,crack,
+ return{peak,rms,attack:attack/RATE,dur:tail/RATE,low,mid,high,crack,bulk,
   bright:high/Math.max(1e-9,low+high),pan:(Math.sqrt(panR)-Math.sqrt(panL))/Math.max(1e-9,Math.sqrt(panR)+Math.sqrt(panL))};
 }
 
 // Ablation-checked thresholds, so neither half of a shot can quietly go missing. With the 3 ms
 // crack layer deleted the transient measures 0.0077 against 0.024 with it; with the two bass
 // layers deleted the low band measures 0.0009 against 0.0097.
+const clamp01=v=>v<0?0:v>1?1:v;
 const CRACK_MIN=.013,PUNCH_MIN=.004;
 const NAMES=['gun','enemyGun','rocket','boom','hit','strike','touch','touchHard','latch','rescue',
  'delivered','fill','water','steam','flare','alarm','lock','fuelWarn','hullWarn','overheat',
  'checkpoint','star','switch','ui','wreck'];
+// Every sound detunes itself a little on each play — a held burst of cannon fire has to breathe
+// rather than repeat one sample — so a single render is a sample of a distribution, not a fact
+// about the sound. Take the median of three. Without this the suite failed on CI now and then
+// on a pair that is comfortably apart on average.
+const median=(fire,seconds)=>{
+ const runs=[measure(fire,seconds),measure(fire,seconds),measure(fire,seconds)];
+ const out={};
+ for(const k of Object.keys(runs[0]))out[k]=runs.map(r=>r[k]).sort((a,b)=>a-b)[1];
+ return out;
+};
 const m={};
-for(const n of NAMES)m[n]=measure(A=>A.sfx(n));
+for(const n of NAMES)m[n]=median(A=>A.sfx(n));
 
 if(process.env.SFX_TABLE){
- console.log('name        peak    rms     attack   dur    bright    crack      low');
- for(const n of NAMES)console.log(n.padEnd(11)+m[n].peak.toFixed(3).padStart(6)+m[n].rms.toFixed(4).padStart(8)+(m[n].attack*1000).toFixed(1).padStart(8)+'ms'+m[n].dur.toFixed(2).padStart(7)+m[n].bright.toFixed(3).padStart(8)+m[n].crack.toFixed(4).padStart(9)+m[n].low.toFixed(4).padStart(9));
+ console.log('name        peak    rms     attack   dur    bright    crack      low   bulk');
+ for(const n of NAMES)console.log(n.padEnd(11)+m[n].peak.toFixed(3).padStart(6)+m[n].rms.toFixed(4).padStart(8)+(m[n].attack*1000).toFixed(1).padStart(8)+'ms'+m[n].dur.toFixed(2).padStart(7)+m[n].bright.toFixed(3).padStart(8)+m[n].crack.toFixed(4).padStart(9)+m[n].low.toFixed(4).padStart(9)+m[n].bulk.toFixed(2).padStart(7));
 }
 // 1. Every sound in the table actually makes a sound, and none of them clips the output.
 for(const n of NAMES){
@@ -73,11 +92,16 @@ for(const n of NAMES){
 // 2. No two sounds are the same shape. This is the whole point of the set: brightness, attack
 // and length together have to separate every pair, because a player identifies an event by the
 // difference between sounds, not by any one of them.
+// How far apart two sounds are, in the four things a player actually tells them apart by:
+// colour, length, where the weight sits, and how loud they are. Level used to be left out
+// entirely, which is why a rocket launch and a crate touching down — 5.5 times apart in level
+// — could read as nearly the same sound.
 function apart(x,y){
  const A1=m[x],B1=m[y];
  return Math.abs(A1.bright-B1.bright)*3
   +Math.abs(Math.log(A1.dur/B1.dur))
-  +Math.abs(Math.log((A1.attack+.002)/(B1.attack+.002)))*.6;
+  +Math.abs(A1.bulk-B1.bulk)*1.2
+  +Math.abs(Math.log((A1.rms+1e-5)/(B1.rms+1e-5)))*.55;
 }
 let closest=null;
 for(let i=0;i<NAMES.length;i++)for(let j=i+1;j<NAMES.length;j++){
@@ -85,6 +109,7 @@ for(let i=0;i<NAMES.length;i++)for(let j=i+1;j<NAMES.length;j++){
  if(!closest||d<closest.d)closest={d,pair:NAMES[i]+' / '+NAMES[j]};
 }
 assert(closest.d>.16,'two sounds are too alike to tell apart: '+closest.pair+' (distance '+closest.d.toFixed(3)+')');
+if(process.env.SFX_TABLE)console.log('   (closest pair: '+closest.pair+' at '+closest.d.toFixed(3)+')');
 
 // 3. The cannon specifically. It has to crack — reach half level almost instantly — and be gone
 // again quickly, or a held burst turns into a wash.
