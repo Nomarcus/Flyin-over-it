@@ -2370,6 +2370,25 @@ function updateHUD(){
  put('warning',warn,true);flag('tip','hushed',!!warn);
 }
 // Pointer capture supports multi-touch without sticky weapons when fingers slide away.
+// iOS reads a second tap in the same place as "zoom in", and inside a web view touch-action
+// alone does not always stop it: the game went to TestFlight still zooming whenever a player
+// tapped quickly. Two taps close together in both time and place are never anything this game
+// needs, so the second one's default action is cancelled. The controls all run off pointerdown,
+// which has already fired by then, so nothing the player did is lost — and the distance test
+// means tapping one button and then a different one quickly still works normally.
+let lastTapAt=0,lastTapX=0,lastTapY=0;
+addEventListener('touchend',e=>{
+ const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ const now=performance.now();
+ if(now-lastTapAt<340&&Math.hypot(t.clientX-lastTapX,t.clientY-lastTapY)<44){
+  e.preventDefault();lastTapAt=0;return;
+ }
+ lastTapAt=now;lastTapX=t.clientX;lastTapY=t.clientY;
+},{passive:false});
+// Pinch, and the two-finger smart zoom that comes with it. The same page, scaled, is never
+// what anyone wants here: the flight area is sized to the screen by the game itself.
+for(const type of ['gesturestart','gesturechange','gestureend'])
+ addEventListener(type,e=>e.preventDefault(),{passive:false});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.repeat){pause();return;}if(e.code==='Enter'&&mode==='brief'){begin();return;}if(mode!=='playing')return;if(!keys[e.code]&&!e.repeat)edges[e.code]=true;keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>{keys[e.code]=false});
 
 for(const [id,side]of [['flightLeft',-1],['flightRight',1]]){

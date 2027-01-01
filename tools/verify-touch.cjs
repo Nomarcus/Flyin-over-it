@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');const {createCanvas,loadImage}=require('@napi-rs/canvas');
 (async()=>{
-const kv={};globalThis.madeAudio=[];const root=require('path').resolve(__dirname,'../dist'),nodes={};function element(id){if(nodes[id])return nodes[id];let base={style:{},hidden:false,innerHTML:'',textContent:'',disabled:false,children:[],classes:new Set(),get classList(){const c=this.classes;return{toggle:(k,on)=>{on===undefined?(c.has(k)?c.delete(k):c.add(k)):(on?c.add(k):c.delete(k))},add:k=>c.add(k),remove:k=>c.delete(k),contains:k=>c.has(k)}},listeners:{},addEventListener(type,fn){(this.listeners[type]??=[]).push(fn)},setAttribute(){},setPointerCapture(){},getBoundingClientRect(){return{left:0,top:0,width:135,height:135}},append(b){this.children.push(b)},replaceChildren(){this.children=[]},querySelector(){return this.children[0]},focus(){}};if(id==='game'||id==='map')base=Object.assign(createCanvas(id==='map'?360:1440,id==='map'?100:900),base);return nodes[id]=base;}
-const sandbox={console,performance:{now:()=>1000},setTimeout:()=>{},screen:{orientation:{angle:90}},document:{getElementById:element,createElement:tag=>tag==='canvas'?createCanvas(1,1):element('dynamic'+Math.random()),documentElement:{},addEventListener(){},hidden:false},innerWidth:1440,innerHeight:900,devicePixelRatio:1,addEventListener(){},requestAnimationFrame(){},localStorage:{getItem:k=>kv[k]??null,setItem:(k,v)=>kv[k]=v},Image:function(){},matchMedia:()=>({matches:false}),Math,
+const kv={},winListeners={};globalThis.madeAudio=[];const root=require('path').resolve(__dirname,'../dist'),nodes={};function element(id){if(nodes[id])return nodes[id];let base={style:{},hidden:false,innerHTML:'',textContent:'',disabled:false,children:[],classes:new Set(),get classList(){const c=this.classes;return{toggle:(k,on)=>{on===undefined?(c.has(k)?c.delete(k):c.add(k)):(on?c.add(k):c.delete(k))},add:k=>c.add(k),remove:k=>c.delete(k),contains:k=>c.has(k)}},listeners:{},addEventListener(type,fn){(this.listeners[type]??=[]).push(fn)},setAttribute(){},setPointerCapture(){},getBoundingClientRect(){return{left:0,top:0,width:135,height:135}},append(b){this.children.push(b)},replaceChildren(){this.children=[]},querySelector(){return this.children[0]},focus(){}};if(id==='game'||id==='map')base=Object.assign(createCanvas(id==='map'?360:1440,id==='map'?100:900),base);return nodes[id]=base;}
+const sandbox={console,performance:{now:()=>1000},setTimeout:()=>{},screen:{orientation:{angle:90}},document:{getElementById:element,createElement:tag=>tag==='canvas'?createCanvas(1,1):element('dynamic'+Math.random()),documentElement:{},addEventListener(){},hidden:false},innerWidth:1440,innerHeight:900,devicePixelRatio:1,winListeners,addEventListener:(type,fn)=>{(winListeners[type]??=[]).push(fn)},requestAnimationFrame(){},localStorage:{getItem:k=>kv[k]??null,setItem:(k,v)=>kv[k]=v},Image:function(){},matchMedia:()=>({matches:false}),Math,
  Audio:function(src){this.src=src;this.volume=0;this.paused=true;this.currentTime=0;this.loop=false;this.preload='';
   this.duration=120;this.play=()=>{this.paused=false;return Promise.resolve()};this.pause=()=>{this.paused=true};
   this.addEventListener=(t,fn)=>{if(t==='error')this.fail=fn};globalThis.madeAudio.push(this);},
@@ -506,6 +506,42 @@ console.log('PASS: Continue restores the selected operation');
 a.loadLevel(8,false);a.fixedUpdate(1/120);const titleScene=a.get();
 assert(titleScene.heli.y-titleScene.cameraY>60&&titleScene.heli.y-titleScene.cameraY<titleScene.vh-70,'Title helicopter stays within the zoomed view');
 assert(titleScene.heli.x-titleScene.camera>titleScene.vw*.6,'Title helicopter clears the menu');
+// Pinch and double-tap zoom. The game went to TestFlight still zooming in whenever a player
+// tapped quickly: touch-action is not an inherited property, so setting it on body left the
+// canvas, the menus and the dialogs on the default `auto`, and the viewport allowed scaling.
+{
+ const html=fs.readFileSync(root+'/index.html','utf8'),css=fs.readFileSync(root+'/styles.css','utf8');
+ const meta=(html.match(/<meta name="viewport" content="([^"]*)"/)||[])[1]||'';
+ assert(/user-scalable=no/.test(meta),'the viewport forbids scaling, got: '+meta);
+ assert(/maximum-scale=1\b/.test(meta),'and pins the scale, got: '+meta);
+ // The universal rule is the one that matters: a per-element list always misses something.
+ assert(/\*\{[^}]*touch-action:none/.test(css),'every element declares a touch-action');
+ assert(/\.dialog[^{]*\{touch-action:pan-y/.test(css),'and the dialogs keep vertical scrolling');
+
+ // The guard itself, run for real: the window listener the game installed.
+ const ends=winListeners.touchend||[];
+ assert.equal(ends.length,1,'one touchend guard is installed, found '+ends.length);
+ const tap=(x,y)=>{let stopped=false;
+  ends[0]({changedTouches:[{clientX:x,clientY:y}],preventDefault(){stopped=true}});
+  return stopped;};
+ let now=0;sandbox.performance.now=()=>now;
+ now=1000;assert.equal(tap(100,200),false,'the first tap goes through');
+ now=1150;assert.equal(tap(104,203),true,'a second tap in the same place is not allowed to zoom');
+ now=1200;assert.equal(tap(100,200),false,'and the count resets, so a third tap is a first tap again');
+ // Tapping one control and then a different one quickly is ordinary play, not a zoom.
+ now=1300;assert.equal(tap(300,500),false,'a quick tap somewhere else still works');
+ // So is coming back to the same place after a pause.
+ now=3000;assert.equal(tap(300,500),false,'and so does tapping the same control again later');
+ sandbox.performance.now=()=>1000;
+ // Pinch, and the two-finger smart zoom with it.
+ for(const type of ['gesturestart','gesturechange','gestureend']){
+  const fns=winListeners[type]||[];
+  assert.equal(fns.length,1,'a '+type+' guard is installed');
+  let stopped=false;fns[0]({preventDefault(){stopped=true}});
+  assert(stopped,type+' is cancelled');
+ }
+ console.log('PASS: no pinch or double-tap zoom — the viewport is pinned, every element declares a touch-action, and a second tap in the same place is cancelled');
+}
 console.log('PASS: title helicopter remains visible at the existing zoom');
 })().catch(e=>{console.error(e);process.exit(1)});
 
