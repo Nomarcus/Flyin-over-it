@@ -544,17 +544,15 @@ assert(titleScene.heli.x-titleScene.camera>titleScene.vw*.6,'Title helicopter cl
  // because the suite has no layout engine; the geometry itself was measured in a mobile browser
  // at 375, 390 and 430 wide, on a rescue, a firefighting, a combat and the finale.
  {
-  const cap=css.indexOf('#hud #compactGoal{min-width:0');
-  const free=css.indexOf('#hud #compactGoal{max-width:none');
-  assert(cap>=0&&free>=0,'the goal line has both its landscape cap and its portrait release');
-  // Equal specificity, so the later rule wins: this ordering is the whole bug. The 32% cap
-  // exists to stop the goal pushing the gauges off a landscape rail, and it was also applying
-  // to the portrait strip, which is absolutely positioned under the rail and should span the
-  // screen. At 390 wide it squeezed forty characters into a 96px column six lines deep.
-  assert(free>cap,'the portrait release comes after the cap, or the cap wins and the line wraps');
-  const strip=css.slice(free,free+200);
-  assert(/white-space:nowrap/.test(strip),'the goal line stays on one line');
-  assert(/width:calc\(100vw/.test(strip),'and takes the width of the screen, not of the rail');
+  // The rail had been restyled five times in layers that undid each other, which is how labels
+  // ended up outside their boxes on a small landscape screen. It is laid out in one place now.
+  const rail=css.indexOf('/* ---- Instrument rail');
+  assert(rail>0&&!/#compactHud( small| b|>span)?\{/.test(css.slice(0,rail)),'the rail is laid out in one place');
+  const own=css.slice(rail,css.indexOf('/* ---- Dialogs'));
+  assert(/#compactHud>span\{[^}]*flex:1 1 0[^}]*align-items:center[^}]*text-align:center/.test(own),'instruments are equal boxes with centred text');
+  assert(/max-width:620px[^]*#compactGoal\{[^}]*width:calc\(100vw[^}]*white-space:nowrap/.test(own),'held upright, the goal is one line of its own');
+  // Buttons sit outside the part of a dialog that scrolls, so the next step is always visible.
+  assert(/#modal \.dialog\{[^}]*flex-direction:column[^}]*overflow:hidden/.test(css)&&/#modalBody\{[^}]*min-height:0;overflow-y:auto/.test(css),'dialog buttons never scroll away');
   // The weapon row and the action row shared the bottom line: FLARES sat under WINCH on every
   // portrait size, in every level that carries weapons.
   assert(/body:has\(#combatBar:not\(\[hidden\]\)\)[^{]*\.actions\{[^}]*right:/.test(css.replace(/\s+/g,'')),

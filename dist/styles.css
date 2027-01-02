@@ -4,10 +4,10 @@
    only thing that scrolls, so they keep vertical panning and lose the rest. */
 *{touch-action:none}
 .dialog,.dialog *,#credits,#credits *{touch-action:pan-y}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{opacity:.35;cursor:default}button:active{transform:translateY(1px)}[hidden]{display:none!important}#game{position:fixed;inset:0;width:100%;height:100%}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #0009}.flightpanel,.telemetry,#minimap{position:absolute;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:4px}.flightpanel{left:max(20px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top));width:208px;padding:12px 15px}.callsign{font-size:15px;font-weight:800;letter-spacing:2px;margin-bottom:10px}.callsign span{float:right;font-size:9px;letter-spacing:1px;line-height:21px;color:var(--accent)}.gauge label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;margin-bottom:4px}.gauge i,#bossPanel i{display:block;height:4px;background:#a9c5ce22;margin-bottom:8px;overflow:hidden}.gauge em,#bossPanel em{display:block;width:100%;height:100%;background:var(--mint);transition:width .12s}#fuelbar{background:#8fbacc}.smallstats{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.4px}.smallstats b{color:var(--accent);margin-left:4px}.missionpanel{position:absolute;top:24px;left:50%;transform:translateX(-50%);text-align:center;max-width:42%;width:480px}.missionpanel div{font-size:10px;letter-spacing:4px;color:var(--accent);margin-bottom:7px}.missionpanel b{font-size:19px;font-weight:800;letter-spacing:3px}.missionpanel>span{display:block;margin-top:7px;color:#d0dedf;font-size:12px;line-height:1.5}.telemetry{right:max(20px,env(safe-area-inset-right));top:20px;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:12px 14px;font-size:10px;letter-spacing:.5px}.telemetry b{display:block;font-size:18px;margin-top:2px;font-weight:500}#toolbar{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:7px;z-index:11}#toolbar button{border:1px solid var(--line);border-radius:3px;background:#091c24d9;font-size:10px;letter-spacing:1px;padding:9px 11px}#fullBtn{font-size:16px!important;padding:4px 11px!important}#minimap{width:194px;height:65px;right:20px;top:126px;padding:6px}#map{width:100%;height:100%;display:block}#targetGuide{position:absolute;left:50%;bottom:27px;transform:translateX(-50%);color:var(--accent);font-size:12px;letter-spacing:1px;padding:10px 18px;border:1px solid #e9c07c40;border-radius:3px;background:#071b24d9;text-align:center;max-width:70%}#radio{position:absolute;left:22px;bottom:28px;max-width:310px;border-left:2px solid var(--accent);padding-left:12px;opacity:0;transition:opacity .25s}#radio span{display:block;color:var(--accent);font-size:9px;letter-spacing:2px;margin-bottom:5px}#radio b{font-size:13px;line-height:1.55;font-weight:500}#tip{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);max-width:540px;width:max-content;text-align:center;font-size:12px;line-height:1.5;color:#cedfe2;background:#0b2631c4;border-radius:3px;padding:9px 15px}#tip:empty{display:none}#warning{position:absolute;left:50%;top:125px;transform:translateX(-50%);color:#ffac8a;font-size:12px;letter-spacing:2px}#bossPanel{position:absolute;top:160px;left:50%;transform:translateX(-50%);width:320px;background:#091b25b9;padding:10px 13px;border:1px solid #d0816433}#bossPanel label{font-size:10px;letter-spacing:2px;display:flex;justify-content:space-between;margin-bottom:8px}#bossbar{background:#d88764}#bossPanel i{margin:0}.veil{position:fixed;inset:0;z-index:10;background:#061820dd;display:flex;align-items:center;justify-content:center;overflow:auto}.intro{margin-left:7vw;width:610px;padding:30px 0}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--accent);font-weight:700;line-height:1.5}#menu{justify-content:flex-start;background:linear-gradient(90deg,#071924f7,#071924ab 47%,#07192412)}h1{font-size:clamp(70px,8.8vw,120px);line-height:.85;letter-spacing:-5px;font-weight:950;margin:28px 0 20px}h1 span{color:#e6c48d}.edition{letter-spacing:9px;font-size:14px;color:#bdd1d3}.lede{font-size:19px;color:#d4e1df;line-height:1.6;margin:24px 0}.primary{display:block;background:var(--accent);color:#142731;border:0;border-radius:3px;text-align:left;font-size:13px;letter-spacing:1.3px;font-weight:800;padding:17px 22px;min-width:272px;box-shadow:0 5px 30px #0003}.primary span{float:right}.quiet{background:none;border:1px solid var(--line);border-radius:3px;padding:12px 18px;font-size:11px;letter-spacing:1.4px;margin-top:12px}.missionteaser{padding-left:15px;border-left:1px solid var(--accent);margin-top:28px}.missionteaser b{font-size:10px;letter-spacing:1.6px}.missionteaser p{font-size:13px;color:var(--muted);line-height:1.7;margin:9px 0}.keyguide{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:11px;color:var(--muted);max-width:570px;margin-top:22px}kbd{font:10px monospace;letter-spacing:.5px;color:#dcece5;padding:3px 5px;border:1px solid #c8dbd533;border-radius:3px;margin-right:3px}.phoneguide{font-size:12px;color:var(--muted);display:none}.menuStamp{position:absolute;right:6vw;bottom:9vh;font-size:42px;font-weight:200;letter-spacing:4px}.menuStamp small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:10px}.dialog{width:min(600px,92vw);padding:34px;border:1px solid var(--line);border-radius:5px;background:#0a202bee;box-shadow:0 40px 150px #0009}h2{font-size:35px;letter-spacing:-1px;margin:12px 0 20px}#modalBody{font-size:14px;color:#bdd0d5;line-height:1.8}#modalActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}#modalActions button{min-width:0;margin:0;padding:14px 19px;font-size:12px}#modalBody .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-block:1px solid var(--line);padding:17px 0;margin:15px 0}.results b{display:block;font-size:25px;color:var(--ink);font-weight:500}.results span{font-size:10px;letter-spacing:1px}.medals{font-size:34px;letter-spacing:9px;color:var(--accent)}.missionlist{display:grid;grid-template-columns:1fr 1fr;gap:9px}.missionlist button{padding:14px;text-align:left;background:#d8e9e509;border:1px solid var(--line);border-radius:4px;font-size:12px}.missionlist b{display:block;color:var(--accent);font-size:10px;letter-spacing:2px;margin-bottom:7px}.missionlist span{display:block;margin-top:5px;font-size:11px;color:var(--muted)}#mobile{position:fixed;inset:0;pointer-events:none;z-index:4}#joy{pointer-events:auto;touch-action:none;position:absolute;left:max(22px,env(safe-area-inset-left));bottom:25px;width:135px;height:135px;background:#1234446b;border:1px solid #c9e4dd50;border-radius:50%;box-shadow:inset 0 0 35px #07131e70}#joy:before,#joy:after{content:'';position:absolute;background:#c4e1df26}#joy:before{width:1px;height:80%;top:10%;left:50%}#joy:after{height:1px;width:80%;left:10%;top:50%}#stick{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;background:#bad3d54a;border:1px solid #bddbd75a;border-radius:50%;box-shadow:0 4px 15px #0005}#joy small{position:absolute;bottom:-17px;width:100%;text-align:center;font-size:9px;color:#b6ccd1;letter-spacing:2px}.actions{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:22px;width:246px;height:152px}.actions button{pointer-events:auto;touch-action:none;position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#0b2835ad;border:1px solid #bad4d64f;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(4px)}.actions button span{font-size:8px;font-weight:500;opacity:.7;margin-top:3px}.actions .fire{width:76px;height:76px;right:0;bottom:0;border-color:#e9c07c80;background:#ae783940;color:#ffe2b3;font-size:15px}.actions .winch{right:84px;bottom:73px;width:80px;height:65px;color:#c4f0d6;border-color:#b9e1cb80}#rocketBtn{right:84px;bottom:0;width:72px;height:59px}#turnBtn{right:0;bottom:86px;width:66px;height:55px}#hoverBtn{right:172px;bottom:0;width:78px;height:59px;font-size:8px}#flareBtn{right:177px;bottom:73px;width:65px;height:54px}.actions button.active{background:#8bb8aa;color:#061d29}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{opacity:.35;cursor:default}button:active{transform:translateY(1px)}[hidden]{display:none!important}#game{position:fixed;inset:0;width:100%;height:100%}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #0009}.flightpanel,.telemetry,#minimap{position:absolute;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:4px}.flightpanel{left:max(20px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top));width:208px;padding:12px 15px}.callsign{font-size:15px;font-weight:800;letter-spacing:2px;margin-bottom:10px}.callsign span{float:right;font-size:9px;letter-spacing:1px;line-height:21px;color:var(--accent)}.gauge label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;margin-bottom:4px}.gauge i,#bossPanel i{display:block;height:4px;background:#a9c5ce22;margin-bottom:8px;overflow:hidden}.gauge em,#bossPanel em{display:block;width:100%;height:100%;background:var(--mint);transition:width .12s}#fuelbar{background:#8fbacc}.smallstats{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.4px}.smallstats b{color:var(--accent);margin-left:4px}.missionpanel{position:absolute;top:24px;left:50%;transform:translateX(-50%);text-align:center;max-width:42%;width:480px}.missionpanel div{font-size:10px;letter-spacing:4px;color:var(--accent);margin-bottom:7px}.missionpanel b{font-size:19px;font-weight:800;letter-spacing:3px}.missionpanel>span{display:block;margin-top:7px;color:#d0dedf;font-size:12px;line-height:1.5}.telemetry{right:max(20px,env(safe-area-inset-right));top:20px;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:12px 14px;font-size:10px;letter-spacing:.5px}.telemetry b{display:block;font-size:18px;margin-top:2px;font-weight:500}#toolbar{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:7px;z-index:11}#toolbar button{border:1px solid var(--line);border-radius:3px;background:#091c24d9;font-size:10px;letter-spacing:1px;padding:9px 11px}#fullBtn{font-size:16px!important;padding:4px 11px!important}#minimap{width:194px;height:65px;right:20px;top:126px;padding:6px}#map{width:100%;height:100%;display:block}#targetGuide{position:absolute;left:50%;bottom:27px;transform:translateX(-50%);color:var(--accent);font-size:12px;letter-spacing:1px;padding:10px 18px;border:1px solid #e9c07c40;border-radius:3px;background:#071b24d9;text-align:center;max-width:70%}#radio{position:absolute;left:22px;bottom:28px;max-width:310px;border-left:2px solid var(--accent);padding-left:12px;opacity:0;transition:opacity .25s}#radio span{display:block;color:var(--accent);font-size:9px;letter-spacing:2px;margin-bottom:5px}#radio b{font-size:13px;line-height:1.55;font-weight:500}#tip{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);max-width:540px;width:max-content;text-align:center;font-size:12px;line-height:1.5;color:#cedfe2;background:#0b2631c4;border-radius:3px;padding:9px 15px}#tip:empty{display:none}#warning{position:absolute;left:50%;top:125px;transform:translateX(-50%);color:#ffac8a;font-size:12px;letter-spacing:2px}#bossPanel{position:absolute;top:160px;left:50%;transform:translateX(-50%);width:320px;background:#091b25b9;padding:10px 13px;border:1px solid #d0816433}#bossPanel label{font-size:10px;letter-spacing:2px;display:flex;justify-content:space-between;margin-bottom:8px}#bossbar{background:#d88764}#bossPanel i{margin:0}.veil{position:fixed;inset:0;z-index:10;background:#061820dd;display:flex;align-items:center;justify-content:center;overflow:auto}.intro{margin-left:7vw;width:610px;padding:30px 0}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--accent);font-weight:700;line-height:1.5}#menu{justify-content:flex-start;background:linear-gradient(90deg,#071924f7,#071924ab 47%,#07192412)}h1{font-size:clamp(70px,8.8vw,120px);line-height:.85;letter-spacing:-5px;font-weight:950;margin:28px 0 20px}h1 span{color:#e6c48d}.edition{letter-spacing:9px;font-size:14px;color:#bdd1d3}.lede{font-size:19px;color:#d4e1df;line-height:1.6;margin:24px 0}.primary{display:block;background:var(--accent);color:#142731;border:0;border-radius:3px;text-align:left;font-size:13px;letter-spacing:1.3px;font-weight:800;padding:17px 22px;min-width:272px;box-shadow:0 5px 30px #0003}.primary span{float:right}.quiet{background:none;border:1px solid var(--line);border-radius:3px;padding:12px 18px;font-size:11px;letter-spacing:1.4px;margin-top:12px}.missionteaser{padding-left:15px;border-left:1px solid var(--accent);margin-top:28px}.missionteaser b{font-size:10px;letter-spacing:1.6px}.missionteaser p{font-size:13px;color:var(--muted);line-height:1.7;margin:9px 0}.keyguide{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:11px;color:var(--muted);max-width:570px;margin-top:22px}kbd{font:10px monospace;letter-spacing:.5px;color:#dcece5;padding:3px 5px;border:1px solid #c8dbd533;border-radius:3px;margin-right:3px}.phoneguide{font-size:12px;color:var(--muted);display:none}.menuStamp{position:absolute;right:6vw;bottom:9vh;font-size:42px;font-weight:200;letter-spacing:4px}.menuStamp small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:10px}.dialog{width:min(600px,92vw);padding:34px;border:1px solid var(--line);border-radius:5px;background:#0a202bee;box-shadow:0 40px 150px #0009}h2{font-size:35px;letter-spacing:-1px;margin:12px 0 20px}#modalBody .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-block:1px solid var(--line);padding:17px 0;margin:15px 0}#mobile{position:fixed;inset:0;pointer-events:none;z-index:4}#joy{pointer-events:auto;touch-action:none;position:absolute;left:max(22px,env(safe-area-inset-left));bottom:25px;width:135px;height:135px;background:#1234446b;border:1px solid #c9e4dd50;border-radius:50%;box-shadow:inset 0 0 35px #07131e70}#joy:before,#joy:after{content:'';position:absolute;background:#c4e1df26}#joy:before{width:1px;height:80%;top:10%;left:50%}#joy:after{height:1px;width:80%;left:10%;top:50%}#stick{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;background:#bad3d54a;border:1px solid #bddbd75a;border-radius:50%;box-shadow:0 4px 15px #0005}#joy small{position:absolute;bottom:-17px;width:100%;text-align:center;font-size:9px;color:#b6ccd1;letter-spacing:2px}.actions{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:22px;width:246px;height:152px}.actions button{pointer-events:auto;touch-action:none;position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#0b2835ad;border:1px solid #bad4d64f;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(4px)}.actions button span{font-size:8px;font-weight:500;opacity:.7;margin-top:3px}.actions .fire{width:76px;height:76px;right:0;bottom:0;border-color:#e9c07c80;background:#ae783940;color:#ffe2b3;font-size:15px}.actions .winch{right:84px;bottom:73px;width:80px;height:65px;color:#c4f0d6;border-color:#b9e1cb80}#rocketBtn{right:84px;bottom:0;width:72px;height:59px}#turnBtn{right:0;bottom:86px;width:66px;height:55px}#hoverBtn{right:172px;bottom:0;width:78px;height:59px;font-size:8px}#flareBtn{right:177px;bottom:73px;width:65px;height:54px}.actions button.active{background:#8bb8aa;color:#061d29}
 @media(pointer:coarse){.keyguide{display:none}.phoneguide{display:block}#toolbar{bottom:auto;top:205px;right:20px}#radio{bottom:205px;max-width:235px;font-size:11px}#targetGuide{bottom:20px}#tip{bottom:190px}}
 @media(max-width:760px) and (min-height:521px){.intro{margin:25px 7vw;padding:10px 0;width:86vw}h1{font-size:78px;letter-spacing:-4px}.eyebrow{font-size:9px}.lede{font-size:17px;margin:22px 0}.missionteaser{margin-top:23px}.menuStamp{display:none}.flightpanel{left:10px;top:12px;width:157px;padding:10px}.callsign{font-size:13px}.callsign span{font-size:8px;letter-spacing:0}.telemetry{top:12px;right:10px;padding:10px;gap:8px 12px}.missionpanel{top:157px;max-width:90%;width:90%}.missionpanel b{font-size:16px}#minimap{display:none}#toolbar{top:auto;bottom:190px;right:10px}#tip{bottom:214px;width:90%;font-size:11px}#radio{bottom:auto;top:241px;left:15px;max-width:70%}#warning{top:219px;font-size:10px;white-space:nowrap}#targetGuide{bottom:205px;width:90%;max-width:90%;font-size:10px;padding:8px}#joy{width:110px;height:110px;left:16px;bottom:35px}.actions{right:12px;bottom:30px;transform:scale(.86);transform-origin:bottom right}#bossPanel{top:285px;width:250px}.dialog{padding:25px}h2{font-size:28px}}
-@media(max-height:520px){.intro{margin-left:6vw;padding:15px 0;width:80vw}.eyebrow{font-size:9px}h1{font-size:66px;letter-spacing:-3px;margin:15px 0}h1 br{display:none}h1 span{margin-left:14px}.edition{font-size:11px;letter-spacing:7px}.lede{font-size:14px;line-height:1.5;margin:13px 0}.primary{padding:13px 18px;font-size:12px;min-width:255px}.quiet{padding:9px 14px;margin-top:8px}.missionteaser{display:none}.keyguide{margin-top:18px;max-width:640px;font-size:10px}.phoneguide{font-size:10px;margin-bottom:0}.menuStamp{font-size:25px;bottom:14vh}.flightpanel{top:8px;left:max(10px,env(safe-area-inset-left));width:157px;padding:8px 10px}.callsign{font-size:12px;margin-bottom:6px}.callsign span{font-size:8px;line-height:16px;letter-spacing:0}.gauge label,.smallstats{font-size:9px}.gauge i{height:3px;margin-bottom:5px}.missionpanel{top:9px;max-width:48%;width:390px}.missionpanel div{font-size:9px;margin-bottom:4px}.missionpanel b{font-size:14px;letter-spacing:2px}.missionpanel>span{font-size:10px;margin-top:4px}.telemetry{top:8px;right:max(10px,env(safe-area-inset-right));padding:8px 10px;gap:4px 16px;font-size:8px}.telemetry b{font-size:14px}#minimap{top:96px;right:10px;width:145px;height:42px}#toolbar{top:145px;right:10px;bottom:auto;gap:4px}#toolbar button{font-size:8px;padding:6px 7px}#fullBtn{font-size:12px!important;padding:2px 8px!important}#radio{left:20px;bottom:165px;max-width:180px}#radio span{font-size:8px}#radio b{font-size:10px}#tip{bottom:58px;font-size:10px;max-width:38%;padding:6px 9px}#targetGuide{bottom:15px;font-size:10px;padding:7px 10px;max-width:40%}#warning{top:83px;font-size:10px}#bossPanel{top:110px;width:250px;padding:7px 10px}#bossPanel label{font-size:9px}#joy{width:111px;height:111px;bottom:23px;left:max(20px,env(safe-area-inset-left))}.actions{transform:scale(.82);transform-origin:bottom right;bottom:16px;right:max(15px,env(safe-area-inset-right))}.dialog{padding:20px;max-height:94vh;overflow:auto}h2{font-size:25px;margin:7px 0 12px}#modalBody{font-size:12px;line-height:1.6}#modalActions{margin-top:15px}#modalBody .results{margin:9px 0;padding:10px 0}.medals{font-size:25px}.missionlist button{padding:10px}}
+@media(max-height:520px){.intro{margin-left:6vw;padding:15px 0;width:80vw}.eyebrow{font-size:9px}h1{font-size:66px;letter-spacing:-3px;margin:15px 0}h1 br{display:none}h1 span{margin-left:14px}.edition{font-size:11px;letter-spacing:7px}.lede{font-size:14px;line-height:1.5;margin:13px 0}.primary{padding:13px 18px;font-size:12px;min-width:255px}.quiet{padding:9px 14px;margin-top:8px}.missionteaser{display:none}.keyguide{margin-top:18px;max-width:640px;font-size:10px}.phoneguide{font-size:10px;margin-bottom:0}.menuStamp{font-size:25px;bottom:14vh}.flightpanel{top:8px;left:max(10px,env(safe-area-inset-left));width:157px;padding:8px 10px}.callsign{font-size:12px;margin-bottom:6px}.callsign span{font-size:8px;line-height:16px;letter-spacing:0}.gauge label,.smallstats{font-size:9px}.gauge i{height:3px;margin-bottom:5px}.missionpanel{top:9px;max-width:48%;width:390px}.missionpanel div{font-size:9px;margin-bottom:4px}.missionpanel b{font-size:14px;letter-spacing:2px}.missionpanel>span{font-size:10px;margin-top:4px}.telemetry{top:8px;right:max(10px,env(safe-area-inset-right));padding:8px 10px;gap:4px 16px;font-size:8px}.telemetry b{font-size:14px}#minimap{top:96px;right:10px;width:145px;height:42px}#toolbar{top:145px;right:10px;bottom:auto;gap:4px}#toolbar button{font-size:8px;padding:6px 7px}#fullBtn{font-size:12px!important;padding:2px 8px!important}#radio{left:20px;bottom:165px;max-width:180px}#radio span{font-size:8px}#radio b{font-size:10px}#tip{bottom:58px;font-size:10px;max-width:38%;padding:6px 9px}#targetGuide{bottom:15px;font-size:10px;padding:7px 10px;max-width:40%}#warning{top:83px;font-size:10px}#bossPanel{top:110px;width:250px;padding:7px 10px}#bossPanel label{font-size:9px}#joy{width:111px;height:111px;bottom:23px;left:max(20px,env(safe-area-inset-left))}.actions{transform:scale(.82);transform-origin:bottom right;bottom:16px;right:max(15px,env(safe-area-inset-right))}.dialog{padding:20px;max-height:94vh;overflow:auto}h2{font-size:25px;margin:7px 0 12px}#modalBody .results{margin:9px 0;padding:10px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .settingLabel{display:flex;gap:12px;align-items:center;font-size:15px;color:#e2eee6}.settingLabel b{margin-left:auto}#sensitivity{width:100%;accent-color:#e9c07c;margin:18px 0;height:28px}#depthMode{width:20px;height:20px;accent-color:#e9c07c}#depthControls{position:absolute;left:175px;bottom:25px;display:flex;flex-direction:column;gap:6px;pointer-events:auto}#depthControls button{background:#102c39de;border:1px solid #d8dcb249;border-radius:6px;padding:10px;color:#d6e9dc;font-size:9px;touch-action:none}#depthReadout{position:absolute;left:50%;top:102px;transform:translateX(-50%);font-size:10px;letter-spacing:1px;color:#d7ce9e;background:#112c3cbb;padding:6px 10px;border-radius:4px}@media(max-height:520px){#depthControls{left:145px;bottom:22px}#depthControls button{padding:8px 6px;font-size:8px}#depthReadout{top:68px;font-size:9px}#toolbar{max-width:155px;flex-wrap:wrap;justify-content:flex-end}}@media(max-width:760px) and (min-height:521px){#depthControls{left:15px;bottom:163px;flex-direction:row}#depthControls button{padding:8px 7px;font-size:8px}#depthReadout{top:135px;font-size:9px}#toolbar{max-width:220px;flex-wrap:wrap;justify-content:flex-end}}
@@ -28,8 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 
 /* Reserved HUD rails: flight canvas occupies the clear area between them. */
 #hud #lostStatus[hidden]{display:none!important}
-#compactHud{position:absolute;top:0;left:max(12px,env(safe-area-inset-left));right:68px;height:54px;display:flex;align-items:center;gap:22px;font:11px ui-monospace,monospace;letter-spacing:.5px;color:#bdd3cf;white-space:nowrap;text-shadow:none}
-#compactGoal{margin-left:auto;color:#e9c07c}
+
 #toolbar{top:6px!important;right:max(10px,env(safe-area-inset-right))!important;bottom:auto!important;max-width:none!important}
 #toolbar button{display:none!important}
 #toolbar #pauseBtn:not([hidden]){display:block!important;width:42px;height:40px;padding:0;font-size:18px;border-radius:12px;background:#142c36;border:0}
@@ -39,12 +38,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 #mobile #winchBtn span{font-size:8px}
 .flightHalf{top:54px;bottom:78px}
 .flightHalf.pressed{background:linear-gradient(0deg,#b9e1cb12,transparent 35%);box-shadow:inset 0 -2px #b9e1cb50}
-@media(max-width:600px){#compactHud{gap:10px;font-size:9px;letter-spacing:0}#compactGoal{display:none}}
 
 /* Restore the original warm aviation palette with quieter, legible controls. */
-#compactHud{gap:18px;font:600 12px ui-sans-serif,system-ui,sans-serif;letter-spacing:.6px;color:#d8e5df;border-bottom:1px solid #e6c48d26}
-#compactHud>span:not(#compactGoal){padding:7px 10px;border:1px solid #bdd1d31c;border-radius:5px;background:linear-gradient(180deg,#18333c,#0b2029);box-shadow:0 2px 8px #0002}
-#compactGoal{font-size:12px;color:#e6c48d}
+
 #toolbar #pauseBtn:not([hidden]){border:1px solid #e6c48d40;border-radius:6px;background:linear-gradient(180deg,#203945,#102630);color:#e6c48d;box-shadow:0 3px 12px #0003}
 #mobile #winchBtn{border-radius:8px;font-size:14px;letter-spacing:1.2px;color:#e7eddd;background:linear-gradient(180deg,#24453e,#102c2b);border:1px solid #b9e1cb66;box-shadow:0 4px 18px #0004}
 #mobile #winchBtn span{font-size:11px;letter-spacing:.3px}
@@ -55,33 +51,24 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .intro .quiet{font-size:13px;letter-spacing:.3px;border-radius:6px;background:#12303c99;border-color:#adc8c32b;padding:12px 15px}
 .intro .quiet:hover{background:#214350;border-color:#e6c48d66}.intro .lede{margin:18px 0;font-size:18px}
 .dialog{border-radius:10px;border-color:#e6c48d33;background:linear-gradient(145deg,#142f3b,#091e29);max-height:90vh;overflow:auto}
-#modalBody{font-size:16px;line-height:1.65}#modalActions button{font-size:14px;border-radius:6px}.missionlist button{font-size:14px;border-radius:6px}.missionlist span{font-size:12px}
-@media(max-height:520px){.intro{width:65vw;max-width:650px;padding:14px 0}.intro h1{font-size:52px;line-height:1;margin:8px 0}.intro .eyebrow{font-size:10px;margin:4px 0}.intro .edition{font-size:11px;letter-spacing:3px}.intro .lede{font-size:14px;margin:8px 0;line-height:1.35}.intro .primary{padding:12px 15px}.intro .quiet{padding:9px 11px;margin-top:7px;font-size:12px}.intro .keyguide,.intro .phoneguide{display:none}.menuStamp{font-size:22px;right:5vw}#modalBody{font-size:14px}.dialog{padding:18px}}
-@media(max-width:600px){#compactHud{gap:5px;font-size:11px;letter-spacing:0}#compactHud>span:not(#compactGoal){padding:7px 5px}.intro{width:86vw;max-width:none}.intro h1{font-size:68px}.edition{letter-spacing:3px}}
+
+@media(max-height:520px){.intro{width:65vw;max-width:650px;padding:14px 0}.intro h1{font-size:52px;line-height:1;margin:8px 0}.intro .eyebrow{font-size:10px;margin:4px 0}.intro .edition{font-size:11px;letter-spacing:3px}.intro .lede{font-size:14px;margin:8px 0;line-height:1.35}.intro .primary{padding:12px 15px}.intro .quiet{padding:9px 11px;margin-top:7px;font-size:12px}.intro .keyguide,.intro .phoneguide{display:none}.menuStamp{font-size:22px;right:5vw}.dialog{padding:18px}}
+@media(max-width:600px){.intro{width:86vw;max-width:none}.intro h1{font-size:68px}.edition{letter-spacing:3px}}
 
 /* Flight instruments: readable numbers, fine meters, one restrained accent. */
-#compactHud{height:54px;gap:24px;border:0;left:max(18px,env(safe-area-inset-left));right:74px}
-#compactHud>span:not(#compactGoal){display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:baseline;min-width:94px;padding:5px 0;border:0;border-radius:0;background:none;box-shadow:none}
-#compactHud small{font-size:10px;font-weight:600;letter-spacing:1.4px;color:#8faeaf}
-#compactHud b{font-size:19px;line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums;color:#e5eee4}
-#compactHud em{font-style:normal;font-size:12px;color:#91adaf}
-#compactHud i{grid-column:1/-1;height:2px;background:#45626b55;display:block;margin-top:4px}
-#compactHud u{height:100%;display:block;background:#bed9bd;text-decoration:none;transition:width .15s}
-#compactFuel u{background:#e2be83}#compactGoal{font-size:12px;letter-spacing:1px}
+
+#compactFuel u{background:#e2be83}
 #toolbar #pauseBtn:not([hidden]){background:#142c35;border-color:#8da8a633;box-shadow:none;color:#d9e6da}
 #mobile #winchBtn{border-radius:26px;background:linear-gradient(180deg,#244238,#142d2b);box-shadow:0 4px 14px #0004;border:1px solid #c6d9b855;font-size:13px;letter-spacing:1.4px}
-@media(max-width:600px){#compactHud{gap:14px;left:12px}#compactHud>span:not(#compactGoal){min-width:72px;column-gap:5px}#compactHud small{font-size:9px;letter-spacing:.7px}#compactHud b{font-size:17px}}
 
 /* One main flight, with practice and settings as secondary choices. */
 #freshLostBtn,#startBtn,#jungleBtn{display:none}.intro .missionteaser{margin-top:20px}.intro .quiet{margin-right:5px}#schoolBtn{font-size:14px}
-
 
 /* --- Instrument rail: hull, fuel, height above ground, souls aboard, bearing + range. --- */
 #compactAlt b{color:#e7efe3}
 #compactHud>span.alert small{color:#ffb69a}
 #compactHud>span.alert b{color:#ffb69a}
 #compactHud>span.alert u{background:#ff9d78}
-#compactGoal{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* --- Flight feedback lives over the picture, not in a side panel. --- */
 #hud #targetGuide,#hud #tip,#hud #warning,#hud #radio{position:absolute;pointer-events:none}
@@ -101,9 +88,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 
 /* Narrow phones: bearing and range matter more than the aboard counter. */
 @media(max-width:620px){
- #hud #compactHud>#compactPeople{display:none}
- #hud #compactGoal{display:block;position:absolute;left:0;top:54px;margin:0;font-size:11px;
-  letter-spacing:.4px;padding:5px 11px;background:#08202bcc;border-radius:0 0 9px 0;backdrop-filter:blur(6px)}
+ 
+ 
  #hud #lostStatus:not([hidden]){top:92px}
  #hud #targetGuide{font-size:10px;letter-spacing:.8px;padding:7px 11px;max-width:88%}
  #hud #warning{font-size:10px;letter-spacing:1.5px;top:64px}
@@ -163,7 +149,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 /* The canvas already honours prefers-reduced-motion via reduceMotion; match it in the HUD. */
 @media(prefers-reduced-motion:reduce){
  #hud #warning{animation:none}
- #valleyRail .mark,#valleyRail .pad,#hud #tip,#hud #radio,#compactHud u,.gauge em{transition:none}
+ #valleyRail .mark,#valleyRail .pad,#hud #tip,#hud #radio,.gauge em{transition:none}
 }
 
 /* --- Give the picture the bottom back. ------------------------------------------------
@@ -224,15 +210,13 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
    Reserving 54px for it cost 14% of the height on a landscape iPhone. A scrim behind the
    text keeps it readable over bright sky without spending a band of screen on it. */
 @media(max-width:620px),(max-height:520px){
- #compactHud{height:46px;border-bottom:0;
-  background:linear-gradient(180deg,#061a24e6 0%,#061a24b0 62%,#061a2400 100%);
-  padding-bottom:6px}
+ 
  #hud #valleyRail{top:48px}
  #hud #tip{top:66px}
  #hud #warning{top:66px}
  #toolbar{top:3px!important}
  .flightHalf{top:46px}
- #hud #compactGoal{top:46px}
+ 
  #hud #lostStatus:not([hidden]){top:70px}
 }
 @media(max-width:620px){
@@ -242,11 +226,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 }
 
 /* The shaft crates: the count that sends you underground. */
-#compactStars b{color:#f6d99a}
+
 #compactHud>span.done small{color:#a9d8ae}
 #compactHud>span.done b{color:#b9e1cb}
-@media(max-width:620px){#hud #compactHud>#compactPeople{display:none}}
-
 
 /* Expedition finish: preserve the proven layout and control hit areas. */
 #menu.veil{background:linear-gradient(90deg,#071c2deb 0%,#102e3fa3 43%,#102e3f08 100%)}
@@ -257,26 +239,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .dialog{background:linear-gradient(145deg,#183747f5,#0b202ef7);border-color:#82968f80;box-shadow:0 24px 90px #06162390}
 #winchBtn{border-color:#e4be8080;background:linear-gradient(145deg,#1d4355ec,#102a3cef);box-shadow:inset 0 1px 0 #f6e0b429,0 4px 15px #061a354d}
 
-/* Six operations: compact controls, generous mission cards. */
 #selectBtn{display:none}
-#modal:has(.operations) .dialog{width:min(860px,94vw);max-height:90dvh;overflow:auto}
-.missionlist.operations{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.operations .operationCard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:20px;border:1px solid #9dd2cd35;border-radius:12px;background:linear-gradient(135deg,#254653aa,#122a36);gap:8px;min-height:158px;transition:border-color .2s,transform .2s}
-.operations .operationCard:hover{border-color:#ffbd74;transform:translateY(-2px)}
+
 /* The long course leads the list and is meant to read as a different kind of thing. */
-.operations .expeditionCard{grid-column:1/-1;border-color:#ffbd7466;background:linear-gradient(135deg,#4a3320aa,#1d2530)}
-.operations .expeditionCard small{color:#ffbd74}
-.operations .finaleCard{grid-column:1/-1;border-color:#9dd2cd55;background:linear-gradient(135deg,#1d3a4caa,#131f2c)}
-.operations .finaleCard small{color:#9fd8ea}
-.operations .operationCard small{font-size:10px;letter-spacing:1px;color:#9fcdc7}
-.operations .operationCard b{font-size:20px;letter-spacing:.5px;color:#fff2d8}
-.operations .operationCard span{font-size:12px;color:#b5c6c9}
-.operations .operationCard em{font-style:normal;font-size:11px;color:#ffbf79;margin-top:auto}
+
 #dropBtn{position:fixed;right:24px;bottom:max(18px,env(safe-area-inset-bottom));z-index:45;padding:15px 20px;border:1px solid #9beee2;border-radius:12px;background:#174a57ed;color:#dcfff4;font-weight:800;letter-spacing:1px;touch-action:none}
 #dropBtn:disabled{opacity:.5}#dropBtn[hidden],#waterStatus[hidden]{display:none!important}
-#waterStatus b{color:#9df2e0}#waterStatus em{font-size:10px;font-style:normal}
+
 @media(pointer:coarse){.bucketMode #mobile .actions{left:calc(50% - 80px)}#dropBtn{left:calc(50% - 8px);right:auto;width:148px;padding:14px 8px;bottom:max(14px,env(safe-area-inset-bottom));font-size:11px}}
-@media(max-width:620px){.missionlist.operations{grid-template-columns:1fr;gap:8px}.operations .operationCard{min-height:125px;padding:15px}.operations .operationCard b{font-size:18px}}
 
 /* Premium rescue identity. Glass is limited to compact UI surfaces. */
 :root{--ink:#edf2ee;--muted:#a4bac3;--accent:#f79951;--line:#afcbd52b;--panel:#0b2430df}
@@ -293,14 +263,13 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .intro .missionteaser{border-top:1px solid #b7d5e02a;padding-top:17px;margin-top:24px}.intro .missionteaser b{font-size:9px;letter-spacing:.12em;color:#dfb387}.intro .missionteaser p{font-size:12px;line-height:1.7;color:#aec3ca}
 .intro .keyguide{margin-top:20px;font-size:10px;gap:14px}.menuStamp{color:#eef0dfb3;font-size:17px;letter-spacing:.15em;right:5vw;bottom:7vh}.menuStamp small{font-size:8px;letter-spacing:.16em;margin-top:10px}
 .dialog{border:1px solid #c3dbe33b;border-radius:18px;background:linear-gradient(145deg,#183747ed,#0b202ef5);box-shadow:inset 0 1px #f4fff014,0 24px 90px #06162370;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#compactHud>span:not(#compactGoal){background:linear-gradient(140deg,#1b3943d9,#102634b8);border:1px solid #c5dae02b;border-radius:7px;box-shadow:inset 0 1px #f0ffff08}
-#compactHud small{color:#a9c1ca;letter-spacing:.09em}#compactHud b{color:#eef0e5}#compactGoal{font-size:10px;letter-spacing:.035em;color:#e1c7a5;max-width:40%;white-space:normal;text-align:right;line-height:1.4}
+
 #toolbar #pauseBtn:not([hidden]){border-radius:9px;border-color:#bbd1db33;background:#122e3ddc;color:#dae8ea}
 #mobile #winchBtn{border-radius:12px;background:linear-gradient(130deg,#244655eb,#102938ed);border:1px solid #c8dbdf55;color:#edf1e6;box-shadow:inset 0 1px #eef5f118,0 5px 20px #06243844}
 #mobile #winchBtn.active{background:linear-gradient(120deg,#f7b67b,#e48b50);color:#152d38;border-color:#fce4c7}
-@media(max-height:620px){#menu .intro{padding:16px 0;width:48vw}.intro h1{font-size:54px;margin:14px 0}.intro h1 br{display:none}.intro h1 span{margin-left:10px}.intro .lede{font-size:14px;margin:13px 0}.intro .edition{font-size:8px}.mainMenu{grid-template-columns:1fr 1fr;width:350px;gap:7px}.mainMenu button{padding:13px;font-size:9px}.intro .missionteaser,.intro .keyguide{display:none}.intro .phoneguide{font-size:9px;max-width:340px;line-height:1.6}.menuStamp{font-size:12px}.menuStamp small{font-size:7px}#compactGoal{font-size:8px;max-width:34%}}
+@media(max-height:620px){#menu .intro{padding:16px 0;width:48vw}.intro h1{font-size:54px;margin:14px 0}.intro h1 br{display:none}.intro h1 span{margin-left:10px}.intro .lede{font-size:14px;margin:13px 0}.intro .edition{font-size:8px}.mainMenu{grid-template-columns:1fr 1fr;width:350px;gap:7px}.mainMenu button{padding:13px;font-size:9px}.intro .missionteaser,.intro .keyguide{display:none}.intro .phoneguide{font-size:9px;max-width:340px;line-height:1.6}.menuStamp{font-size:12px}.menuStamp small{font-size:7px}}
 @media(max-width:620px) and (min-height:621px){#menu .intro{width:84vw;margin-left:8vw}.intro h1{font-size:80px}.mainMenu{width:100%}.intro .lede{font-size:18px}.menuStamp{display:none}}
-@media(max-width:620px){#compactHud{gap:7px}#compactGoal{max-width:none;text-align:center}#compactHud>span:not(#compactGoal){padding:4px 6px}#compactHud small{font-size:7px}}
+
 @media(pointer:coarse){.dialog{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 #combatBar{position:fixed;left:16px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:5px;z-index:46}#combatBar[hidden]{display:none!important}#combatBar button{touch-action:none;background:#102c39ed;border:1px solid #a3b9bd66;color:#eed7b5;border-radius:10px;padding:13px 10px;font-size:10px;font-weight:800}#combatBar button:disabled{opacity:.4}
@@ -332,28 +301,13 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
  font:600 11px/1 ui-monospace,monospace;letter-spacing:2px}
 @media(max-height:520px){#creditsRoll h2{margin-top:14vh}}
 
-#hud #compactHud{right:max(78px,calc(env(safe-area-inset-right) + 62px));min-width:0}
-#hud #compactGoal{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:32%;line-height:1.35}
-
-/* On a phone held upright the goal line is not a flex item in the rail but a strip pinned under
-   it, so the 32% cap above — which exists to stop the goal pushing the gauges off a landscape
-   rail — had no business applying to it. At 390 px it squeezed forty characters into a 96 px
-   column six lines deep, which reached down over the tip line underneath. One line, truncated
-   at the end, clear of the pause button. */
-@media(max-width:620px){
- /* The rail stops short of the pause button, but the strip sits below it where that corner is
-    free, so it takes the width of the screen rather than the width of the rail: the longest
-    line in the game, the one about filling the bucket, needs 330px and the rail offers 285. */
- #hud #compactGoal{max-width:none;right:auto;width:calc(100vw - 24px);white-space:nowrap;text-align:left}
-}
-
 /* The finale light belongs in the same reachable action slot as the winch. */
 #mobile #lightBtn{position:relative;inset:auto;width:96px;height:44px;border-radius:22px;pointer-events:auto;font-size:12px;letter-spacing:1.4px;background:#102c39ed;border:1px solid #c4d4d866;color:#f3e5c7}
 #mobile #lightBtn.on{background:#e7bc78;color:#20180c;border-color:#ffe0a5}
 
 /* Native safe areas: keep the primary controls clear of the notch and home indicator. */
 #toolbar{top:max(6px,env(safe-area-inset-top))!important}
-#hud #compactHud{top:env(safe-area-inset-top,0px)}
+
 #combatBar{left:max(16px,env(safe-area-inset-left))}
 
 /* On a phone held upright the weapon row and the action row both sat on the bottom line and ran
@@ -367,3 +321,112 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 }
 #menu .intro{margin-left:max(6vw,calc(env(safe-area-inset-left) + 10px))}
 @media(max-width:620px) and (min-height:621px){#menu .intro{margin-left:max(8vw,calc(env(safe-area-inset-left) + 10px));padding-top:max(30px,env(safe-area-inset-top));padding-bottom:max(30px,env(safe-area-inset-bottom))}}
+
+/* ---- Instrument rail ------------------------------------------------------------------------
+   The one place the rail is laid out. Every instrument is the same box: equal width, equal
+   height, label centred over value. The bar is out of flow, so a box with one and a box without
+   one put their text on the same line. */
+#hud #compactHud{position:absolute;top:env(safe-area-inset-top,0px);height:54px;
+ left:max(12px,env(safe-area-inset-left));right:calc(max(10px,env(safe-area-inset-right)) + 52px);
+ display:flex;align-items:center;gap:6px;text-shadow:none;white-space:nowrap}
+#compactHud>span{position:relative;flex:1 1 0;min-width:0;max-width:112px;height:40px;overflow:hidden;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px 2px;text-align:center;
+ background:linear-gradient(140deg,#1b3943e6,#102634d9);border:1px solid #c5dae02b;border-radius:9px;box-shadow:inset 0 1px #f0ffff08}
+#compactHud small{font-size:8px;line-height:1;font-weight:600;letter-spacing:.08em;color:#a9c1ca}
+#compactHud b{font-size:16px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;color:#eef0e5}
+#compactHud em{font-style:normal;font-size:10px;font-weight:500;color:#91adaf}
+#compactHud i{position:absolute;left:0;right:0;bottom:0;height:3px;background:#45626b55}
+#compactHud u{display:block;height:100%;background:#bed9bd;text-decoration:none;transition:width .15s}
+#compactFuel u{background:#e2be83}
+#waterStatus b{color:#9df2e0}#compactStars b{color:#f6d99a}
+#compactHud>#compactGoal{flex:2.2 1 0;max-width:340px;padding:0 8px;white-space:normal;
+ font-size:11px;font-weight:600;letter-spacing:.03em;line-height:1.2;text-wrap:balance;color:#f0d3a6}
+@media(max-height:520px){#hud #compactHud{height:46px}#compactHud>span{height:38px}#compactHud>#compactGoal{font-size:10px}}
+/* Held upright there is no room beside the instruments: the goal takes its own line below. */
+@media(max-width:620px){
+ #hud #compactHud{height:46px;gap:5px}
+ #hud #compactHud>#compactPeople{display:none}
+ #compactHud>span{max-width:none;height:38px}
+ #compactHud small{font-size:7.5px;letter-spacing:.04em}#compactHud b{font-size:14px}
+ #compactHud>#compactGoal{display:block;position:absolute;left:0;top:46px;width:calc(100vw - 24px);height:25px;line-height:23px;
+  max-width:none;white-space:nowrap;text-overflow:ellipsis;font-size:11px}
+}
+
+/* The expedition's status plate shares the top of a large screen with the tip line. */
+@media(min-width:621px) and (min-height:521px){#hud:has(#lostStatus:not([hidden])) #tip,#hud:has(#lostStatus:not([hidden])) #warning{top:120px}}
+
+/* ---- Dialogs --------------------------------------------------------------------------------
+   Heading, body, buttons. The buttons are never part of what scrolls, so the next step is always
+   on screen whatever the text above it does. */
+body:has(#modal:not([hidden])) #toolbar{display:none}
+#modal .dialog{display:flex;flex-direction:column;width:min(600px,calc(100vw - 24px));padding:26px;overflow:hidden;
+ max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#modal .dialog>*{flex:none}
+#modal .eyebrow{margin:0 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#modal h2{margin:0;font-size:30px;line-height:1.1}
+#modal #modalBody{flex:0 1 auto;min-height:0;overflow-y:auto;margin:14px 0 18px;font-size:16px;line-height:1.45}
+#modalBody p{margin:0 0 8px}#modalBody>:last-child{margin-bottom:0}
+#modalActions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#modalActions:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+#modalActions button{width:100%;min-width:0;min-height:44px;margin:0;padding:6px 8px;border-radius:9px;
+ font-size:12px;letter-spacing:.06em;text-align:center;justify-content:center}
+.medals{font-size:30px;line-height:1;letter-spacing:6px;color:#ffcf87;text-align:center}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;padding:0;border:0}
+.results div{padding:9px 4px;border:1px solid #c5dae02b;border-radius:9px;background:#10263480;text-align:center}
+.results b{display:block;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.results span{font-size:9px;letter-spacing:.1em;color:#a9c1ca}
+.medals~p{text-align:center}
+
+/* The first button takes focus for the keyboard; on a touch screen its ring only crowds the row. */
+@media(pointer:coarse){#modal button:focus-visible{outline:none}}
+#modalBody .settingLabel{margin:0}
+#modalBody input[type=range]{display:block;width:100%;height:28px;margin:2px 0 8px;accent-color:#e9c07c}
+#modalBody>button{min-height:38px;margin:0 4px 8px 0;padding:8px 14px;border:1px solid #c5dae02b;border-radius:9px;
+ background:#10263480;font-size:12px;letter-spacing:.06em}
+
+/* Every mission on one screen: five across lying down, three across held upright. */
+#modal:has(.missionlist) .dialog{width:min(860px,calc(100vw - 24px))}
+.missionlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+#trainingList{grid-template-columns:repeat(3,minmax(0,1fr))}
+.missionlist button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;
+ margin:0;padding:5px;text-align:center;border:1px solid #9dd2cd35;border-radius:10px;background:linear-gradient(135deg,#254653aa,#122a36)}
+.missionlist button:hover{border-color:#ffbd74}
+.missionlist small{font-size:9px;line-height:1;letter-spacing:.08em;color:#9fcdc7}
+.missionlist b{margin:0;font-size:13px;line-height:1.12;letter-spacing:.02em;color:#fff2d8}
+.missionlist em,.missionlist span{margin:0;font-style:normal;font-size:10px;line-height:1;color:#ffbf79}
+.missionlist .expeditionCard{border-color:#ffbd7466;background:linear-gradient(135deg,#4a3320aa,#1d2530)}
+.missionlist .finaleCard{grid-column:span 2;border-color:#9dd2cd77;background:linear-gradient(135deg,#1d3a4caa,#131f2c)}
+@media(max-height:520px),(max-width:620px){#modal:has(.missionlist) .eyebrow{display:none}}
+@media(max-height:520px){
+ #modal .dialog{padding:14px 16px}
+ #modal .eyebrow{margin:0 0 4px;font-size:9px}
+ #modal h2{font-size:21px}
+ #modal #modalBody{margin:9px 0 10px;font-size:14px;line-height:1.4}
+ #modalActions button{min-height:38px}
+ .missionlist button{min-height:46px;gap:3px;padding:3px}
+ .missionlist b{font-size:11px}.missionlist em,.missionlist span{font-size:9px}
+}
+@media(max-width:620px){
+ #modal .dialog{padding:18px 16px}
+ #modal h2{font-size:25px}
+ #modalActions,#modalActions:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #modalActions>:first-child,#modalActions>:last-child:nth-child(even){grid-column:1/-1}
+ .missionlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #trainingList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .missionlist button{min-height:60px}
+ .missionlist b{font-size:11px}
+ .missionlist .finaleCard{grid-column:1/-1}
+}
+
+/* Water and weapons in the same mission: five controls. Lying down they share the bottom line,
+   held upright DROP WATER takes the line above and the service note moves up for it. */
+body.bucketMode:has(#combatBar:not([hidden])) #dropBtn{left:auto;right:max(16px,env(safe-area-inset-right));transform:none}
+body.bucketMode:has(#combatBar:not([hidden])) #mobile .actions{left:auto;right:calc(max(16px,env(safe-area-inset-right)) + 158px);transform:none}
+@media(max-width:620px){
+ body.bucketMode:has(#combatBar:not([hidden])) #dropBtn{right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px)}
+ body.bucketMode:has(#combatBar:not([hidden])) #mobile .actions{right:12px}
+ body.bucketMode:has(#combatBar:not([hidden])) #targetGuide{bottom:122px}
+}
+
+/* The radio line is beside the centred service note on a low screen; it wraps before reaching it. */
+@media(max-height:520px) and (min-width:621px){#hud #radio{max-width:calc(50% - 122px)}}
