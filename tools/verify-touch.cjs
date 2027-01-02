@@ -540,6 +540,26 @@ assert(titleScene.heli.x-titleScene.camera>titleScene.vw*.6,'Title helicopter cl
   let stopped=false;fns[0]({preventDefault(){stopped=true}});
   assert(stopped,type+' is cancelled');
  }
+ // The overlays on a phone held upright. These are checked as rules rather than as geometry,
+ // because the suite has no layout engine; the geometry itself was measured in a mobile browser
+ // at 375, 390 and 430 wide, on a rescue, a firefighting, a combat and the finale.
+ {
+  const cap=css.indexOf('#hud #compactGoal{min-width:0');
+  const free=css.indexOf('#hud #compactGoal{max-width:none');
+  assert(cap>=0&&free>=0,'the goal line has both its landscape cap and its portrait release');
+  // Equal specificity, so the later rule wins: this ordering is the whole bug. The 32% cap
+  // exists to stop the goal pushing the gauges off a landscape rail, and it was also applying
+  // to the portrait strip, which is absolutely positioned under the rail and should span the
+  // screen. At 390 wide it squeezed forty characters into a 96px column six lines deep.
+  assert(free>cap,'the portrait release comes after the cap, or the cap wins and the line wraps');
+  const strip=css.slice(free,free+200);
+  assert(/white-space:nowrap/.test(strip),'the goal line stays on one line');
+  assert(/width:calc\(100vw/.test(strip),'and takes the width of the screen, not of the rail');
+  // The weapon row and the action row shared the bottom line: FLARES sat under WINCH on every
+  // portrait size, in every level that carries weapons.
+  assert(/body:has\(#combatBar:not\(\[hidden\]\)\)[^{]*\.actions\{[^}]*right:/.test(css.replace(/\s+/g,'')),
+   'the action row moves aside when there are weapons on screen');
+ }
  console.log('PASS: no pinch or double-tap zoom — the viewport is pinned, every element declares a touch-action, and a second tap in the same place is cancelled');
 }
 console.log('PASS: title helicopter remains visible at the existing zoom');
