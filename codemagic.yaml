@@ -1,6 +1,6 @@
 workflows:
   flyin-ios-testflight:
-    name: Flyin Over It — iPhone TestFlight
+    name: Flyin Over It — iPhone and iPad TestFlight
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:

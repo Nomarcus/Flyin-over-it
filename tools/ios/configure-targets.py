@@ -1,14 +1,20 @@
-"""Keep generated App and CocoaPods aligned on iOS 15+ and iPhone only."""
+"""Keep generated App and CocoaPods aligned on iOS 15+, for iPhone and iPad."""
 from pathlib import Path
+import plistlib
 import re
 
 project = Path("ios/App/App.xcodeproj/project.pbxproj")
 text = project.read_text()
 text, deployments = re.subn(r"IPHONEOS_DEPLOYMENT_TARGET = 13\.0;", "IPHONEOS_DEPLOYMENT_TARGET = 15.0;", text)
-text, families = re.subn(r'TARGETED_DEVICE_FAMILY = "1,2";', "TARGETED_DEVICE_FAMILY = 1;", text)
+# Universal: iPhone (1) and iPad (2). iPhone-only ran letterboxed and upscaled on iPad.
+families = text.count('TARGETED_DEVICE_FAMILY = "1,2";')
 if not deployments or not families:
     raise SystemExit("Unexpected generated Xcode project; inspect deployment/device settings")
 project.write_text(text)
+
+info = plistlib.loads(Path("ios/App/App/Info.plist").read_bytes())
+if len(info.get("UISupportedInterfaceOrientations~ipad", [])) != 4:
+    raise SystemExit("iPad needs all four orientations for multitasking; inspect Info.plist")
 
 pod = Path("ios/App/Podfile")
 text = pod.read_text()

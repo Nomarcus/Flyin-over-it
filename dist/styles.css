@@ -428,5 +428,42 @@ body.bucketMode:has(#combatBar:not([hidden])) #mobile .actions{left:auto;right:c
  body.bucketMode:has(#combatBar:not([hidden])) #targetGuide{bottom:122px}
 }
 
-/* The radio line is beside the centred service note on a low screen; it wraps before reaching it. */
-@media(max-height:520px) and (min-width:621px){#hud #radio{max-width:calc(50% - 122px)}}
+/* The radio line is beside the centred service note; it wraps before reaching it. */
+@media(min-width:621px){#hud #radio{max-width:calc(50% - 122px)}}
+
+/* ---- iPad -----------------------------------------------------------------------------------
+   The same layout at a tablet's reading distance: larger instruments, larger thumb targets and
+   wider dialogs. Split View narrower than this falls back to the phone layout above. */
+@media(min-width:700px) and (min-height:600px) and (pointer:coarse){
+ #compactHud>span{height:46px;max-width:138px;gap:4px;border-radius:11px}
+ #compactHud small{font-size:10px}#compactHud b{font-size:20px}#compactHud em{font-size:12px}
+ #compactHud>#compactGoal{font-size:13px;max-width:420px}
+ #toolbar #pauseBtn:not([hidden]){width:46px;height:46px}
+ #hud #tip,#hud #targetGuide,#hud #warning{font-size:14px;padding:10px 16px}
+ #hud #targetGuide{bottom:96px}
+ #hud #radio{bottom:96px;font-size:13px;max-width:min(340px,calc(50% - 165px))}
+ #combatBar{gap:9px;bottom:max(18px,env(safe-area-inset-bottom))}
+ #combatBar button{min-width:74px;height:60px;padding:0 15px;font-size:14px;border-radius:14px}
+ #mobile .actions{height:60px;width:150px;bottom:max(18px,env(safe-area-inset-bottom))}
+ #mobile #winchBtn,#mobile #lightBtn{width:150px;height:60px;border-radius:16px;font-size:15px}
+ #dropBtn{width:180px;height:60px;font-size:14px;border-radius:16px;bottom:max(18px,env(safe-area-inset-bottom))}
+ body:not(.bucketMode):not(:has(#combatBar:not([hidden]))) #mobile .actions{left:calc(50% - 75px);right:auto;transform:none}
+ body.bucketMode #mobile .actions{left:calc(50% - 170px);right:auto;transform:none}
+ body.bucketMode #dropBtn{left:calc(50% - 10px)}
+ body:not(.bucketMode):has(#combatBar:not([hidden])) #mobile .actions{left:auto;right:max(18px,env(safe-area-inset-right));transform:none}
+ body.bucketMode:has(#combatBar:not([hidden])) #mobile .actions{right:calc(max(16px,env(safe-area-inset-right)) + 190px)}
+ #modal .dialog{width:min(720px,calc(100vw - 48px));padding:32px}
+ #modal:has(.missionlist) .dialog{width:min(980px,calc(100vw - 48px))}
+ #modal .eyebrow{font-size:12px}#modal h2{font-size:36px}
+ #modal #modalBody{font-size:19px;margin:18px 0 22px}
+ #modalActions{gap:10px}#modalActions button{min-height:56px;font-size:14px}
+ .medals{font-size:42px}.results b{font-size:27px}.results span{font-size:11px}
+ .missionlist{gap:10px}.missionlist button{min-height:104px;gap:7px}
+ .missionlist b{font-size:15px}.missionlist small{font-size:11px}.missionlist em,.missionlist span{font-size:13px}
+ #modalBody>button{min-height:48px;font-size:14px}
+}
+/* Upright, five controls do not fit on one line at that size. */
+@media(min-width:700px) and (max-width:900px) and (min-height:600px) and (pointer:coarse){
+ body.bucketMode:has(#combatBar:not([hidden])) #mobile .actions{right:max(16px,env(safe-area-inset-right))}
+ body.bucketMode:has(#combatBar:not([hidden])) #dropBtn{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 70px)}
+}
